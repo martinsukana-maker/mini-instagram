@@ -1,0 +1,227 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mini Social</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#fafafa;color:#222;font-family:Arial,sans-serif;padding-bottom:75px}
+header{height:58px;background:white;border-bottom:1px solid #eee;display:flex;align-items:center;justify-content:space-between;padding:0 16px;position:sticky;top:0;z-index:5}
+.logo{font-size:25px;font-weight:800;letter-spacing:-1px}
+header button{border:0;background:white;font-size:23px}
+.stories{display:flex;gap:14px;overflow-x:auto;padding:15px;background:white;border-bottom:1px solid #eee}
+.story{flex:0 0 65px;text-align:center;font-size:11px}
+.story img{width:58px;height:58px;border-radius:50%;object-fit:cover;border:3px solid #d94b88;padding:2px}
+.story span{display:block;margin-top:5px}
+.post{background:white;margin-bottom:14px;border-bottom:1px solid #eee}
+.posthead{display:flex;align-items:center;padding:12px;gap:10px}
+.avatar{width:37px;height:37px;border-radius:50%;object-fit:cover}
+.username{font-weight:bold;flex:1}
+.postphoto{width:100%;display:block;max-height:480px;object-fit:cover}
+.actions{display:flex;gap:17px;padding:12px;font-size:25px}
+.actions button{border:0;background:none;font-size:25px;padding:0}
+.liked{color:#e63966}
+.caption{padding:0 13px 13px;font-size:14px}
+.bottom{position:fixed;bottom:0;left:0;right:0;background:white;border-top:1px solid #ddd;display:flex;justify-content:space-around;padding:12px 0;z-index:10}
+.bottom button{border:0;background:none;font-size:23px}
+.screen{display:none;padding:18px}
+.screen.active{display:block}
+.profile{text-align:center;background:white;padding:20px}
+.profile img{width:90px;height:90px;border-radius:50%;object-fit:cover}
+.stats{display:flex;justify-content:space-around;margin:20px 0}
+.stats strong{display:block;font-size:20px}
+.primary{background:#2589d8;color:white;border:0;padding:13px;border-radius:9px;width:100%;font-size:15px;margin-top:12px}
+input,textarea{width:100%;padding:13px;border:1px solid #ddd;border-radius:8px;margin:9px 0;font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:3px}
+.grid img{width:100%;aspect-ratio:1;object-fit:cover}
+h2{font-size:22px}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">MiniSocial.</div>
+<button onclick="alert('Messages coming soon!')">✉️</button>
+</header>
+
+<section id="home" class="screen active" style="padding:0">
+<div class="stories">
+<div class="story"><img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=120"><span>Your story</span></div>
+<div class="story"><img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=120"><span>James</span></div>
+<div class="story"><img src="https://images.unsplash.com/photo-1531123897727-8f129e1688ce?w=120"><span>Sarah</span></div>
+<div class="story"><img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=120"><span>Michael</span></div>
+<div class="story"><img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=120"><span>Emma</span></div>
+</div>
+
+<div id="feed">
+<article class="post">
+<div class="posthead">
+<img class="avatar" src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=100">
+<span class="username">james_photography</span> •••
+</div>
+<img class="postphoto" src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=900">
+<div class="actions">
+<button onclick="like(this)">♡</button>
+<button onclick="comment()">♧</button>
+<button onclick="share()">↗</button>
+</div>
+<div class="caption"><strong>james_photography</strong> Beautiful moments and beautiful places! 🌍</div>
+</article>
+
+<article class="post">
+<div class="posthead">
+<img class="avatar" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100">
+<span class="username">sarah_lifestyle</span> •••
+</div>
+<img class="postphoto" src="https://images.unsplash.com/photo-1496747611176-843222e1e57c?w=900">
+<div class="actions">
+<button onclick="like(this)">♡</button>
+<button onclick="comment()">♧</button>
+<button onclick="share()">↗</button>
+</div>
+<div class="caption"><strong>sarah_lifestyle</strong> Enjoying every little moment! ✨</div>
+</article>
+</div>
+</section>
+
+<section id="explore" class="screen">
+<h2>Explore</h2>
+<input placeholder="Search people and posts..." oninput="searchPosts(this.value)">
+<div class="grid" id="exploreGrid">
+<img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=300">
+<img src="https://images.unsplash.com/photo-1496747611176-843222e1e57c?w=300">
+<img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?w=300">
+<img src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?w=300">
+<img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=300">
+<img src="https://images.unsplash.com/photo-1518837695005-2083093ee35b?w=300">
+</div>
+</section>
+
+<section id="create" class="screen">
+<h2>Create a post</h2>
+<p>Share a photo with your community.</p>
+<input id="photo" type="file" accept="image/*">
+<img id="preview" style="width:100%;display:none;border-radius:10px">
+<textarea id="caption" placeholder="Write a caption..."></textarea>
+<button class="primary" onclick="publish()">Share post</button>
+</section>
+
+<section id="notifications" class="screen">
+<h2>Notifications</h2>
+<p>Welcome to MiniSocial!</p>
+<p>Your social community starts here.</p>
+</section>
+
+<section id="profile" class="screen">
+<div class="profile">
+<img src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=200">
+<h2 id="profileName">Your Profile</h2>
+<p>@myminisocial</p>
+<div class="stats">
+<div><strong id="postCount">0</strong>Posts</div>
+<div><strong>0</strong>Followers</div>
+<div><strong>0</strong>Following</div>
+</div>
+<p>Welcome to my MiniSocial profile!</p>
+</div>
+<h3>Your posts</h3>
+<div class="grid" id="myGrid"></div>
+</section>
+
+<nav class="bottom">
+<button onclick="show('home')">⌂</button>
+<button onclick="show('explore')">⌕</button>
+<button onclick="show('create')">⊕</button>
+<button onclick="show('notifications')">♡</button>
+<button onclick="show('profile')">♙</button>
+</nav>
+
+<script>
+const tg = window.Telegram?.WebApp;
+if(tg){tg.ready();tg.expand();}
+
+function show(id){
+document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+}
+
+function like(btn){
+btn.classList.toggle('liked');
+btn.innerHTML=btn.classList.contains('liked')?'♥':'♡';
+}
+
+function comment(){
+let message=prompt("Write your comment:");
+if(message) alert("Comment added: "+message);
+}
+
+function share(){
+if(navigator.share){
+navigator.share({title:"MiniSocial",text:"Check out this post!"});
+}else{
+alert("Thanks for sharing!");
+}
+}
+
+const photoInput=document.getElementById('photo');
+photoInput.addEventListener('change',function(){
+if(this.files[0]){
+let reader=new FileReader();
+reader.onload=e=>{
+let p=document.getElementById('preview');
+p.src=e.target.result;
+p.style.display='block';
+};
+reader.readAsDataURL(this.files[0]);
+}
+});
+
+function publish(){
+let file=photoInput.files[0];
+if(!file){alert("Please select a photo first.");return;}
+let reader=new FileReader();
+reader.onload=e=>{
+let post=document.createElement('article');
+post.className='post';
+post.innerHTML=`
+<div class="posthead"><span class="username">You</span> •••</div>
+<img class="postphoto">
+<div class="actions">
+<button onclick="like(this)">♡</button>
+<button onclick="comment()">♧</button>
+<button onclick="share()">↗</button>
+</div>
+<div class="caption"><strong>You</strong> ${escapeHTML(document.getElementById('caption').value)}</div>`;
+post.querySelector('.postphoto').src=e.target.result;
+document.getElementById('feed').prepend(post);
+let thumb=document.createElement('img');
+thumb.src=e.target.result;
+document.getElementById('myGrid').prepend(thumb);
+document.getElementById('postCount').textContent=
+document.getElementById('myGrid').children.length;
+photoInput.value='';
+document.getElementById('caption').value='';
+document.getElementById('preview').style.display='none';
+show('home');
+alert("Your post has been added!");
+};
+reader.readAsDataURL(file);
+}
+
+function escapeHTML(value){
+return value.replace(/[&<>"']/g,c=>({
+'&':'&amp;','<':'&lt;','>':'&gt;',
+'"':'&quot;',"'":'&#39;'
+}[c]));
+}
+
+function searchPosts(value){
+document.querySelectorAll('#exploreGrid img').forEach(img=>{
+img.style.opacity=value?0.65:1;
+});
+}
+</script>
+</body>
+</html>
